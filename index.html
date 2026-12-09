@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN WORLD | โลกสีเขียว</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Sarabun', Arial, sans-serif;
+    background: #f2f8f2;
+    color: #263b2c;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #14532d, #22a06b);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 48px;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+header p {
+    font-size: 19px;
+    margin: 8px 0 0;
+}
+
+nav {
+    background: #124b30;
+    padding: 14px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 5px 9px;
+    font-weight: bold;
+    display: inline-block;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b7f7c9;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    margin: 25px 0;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    scroll-margin-top: 70px;
+}
+
+h2 {
+    color: #16834c;
+    border-left: 6px solid #25a768;
+    padding-left: 12px;
+}
+
+h3 {
+    color: #197647;
+}
+
+.hero {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(55%);
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    width: 90%;
+}
+
+.hero-text h2 {
+    color: white;
+    border: none;
+    padding-left: 0;
+    font-size: 36px;
+    margin: 0 0 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #f4faf5;
+    border-radius: 13px;
+    overflow: hidden;
+    padding-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card h3, .card p {
+    padding: 0 15px;
+}
+
+.card ul {
+    padding-left: 35px;
+    padding-right: 12px;
+}
+
+.highlight {
+    background: #e2f5e8;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.bin {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+}
+
+.blue { background: #2585d8; }
+.green { background: #269b58; }
+.yellow { background: #e3b323; color: #333; }
+.red { background: #d94343; }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.03);
+}
+
+.five-r {
+    text-align: center;
+    padding: 20px;
+    background: #eaf7ed;
+    border-radius: 12px;
+}
+
+.five-r .number {
+    font-size: 35px;
+}
+
+.quiz-question {
+    padding: 18px;
+    margin: 15px 0;
+    background: #f3f8f3;
+    border-radius: 10px;
+}
+
+.quiz-question label {
+    display: block;
+    cursor: pointer;
+    padding: 5px;
+}
+
+button {
+    background: #16834c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: inherit;
+    margin: 5px;
+}
+
+button:hover {
+    background: #105e36;
+}
+
+#result {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+footer {
+    background: #124b30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 600px) {
+    header h1 { font-size: 32px; }
+    nav a { font-size: 12px; margin: 3px; }
+    section { padding: 20px; }
+    .hero { height: 260px; }
+    .hero-text h2 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌍 GREEN WORLD</h1>
+    <p>โลกสีเขียว เริ่มต้นได้จากตัวเรา</p>
+    <p>เรียนรู้การคัดแยกขยะ เพื่อสิ่งแวดล้อมที่ยั่งยืน</p>
+</header>
+
+<nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#knowledge">ความรู้เรื่องขยะ</a>
+    <a href="#types">ประเภทขยะ</a>
+    <a href="#bins">สีถังขยะ</a>
+    <a href="#sorting">วิธีคัดแยก</a>
+    <a href="#special">ขยะพิเศษ</a>
+    <a href="#fiveR">หลัก 5R</a>
+    <a href="#benefits">ประโยชน์</a>
+    <a href="#school">โรงเรียน</a>
+    <a href="#gallery">แกลเลอรี</a>
+    <a href="#quiz">แบบทดสอบ</a>
+</nav>
+
+<div class="hero" id="home">
+    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1400" alt="ป่าไม้สีเขียว">
+    <div class="hero-text">
+        <h2>🌳 SAVE THE EARTH</h2>
+        <p>รักษ์โลก เริ่มต้นได้จากตัวเรา</p>
+        <p>ลดขยะ • คัดแยก • ใช้ซ้ำ • รีไซเคิล</p>
+    </div>
+</div>
+
+<div class="container">
+
+<section id="knowledge">
+    <h2>♻️ ความรู้เบื้องต้นเกี่ยวกับขยะ</h2>
+    <p>
+        ขยะ คือ สิ่งของหรือวัสดุที่ไม่ต้องการแล้ว และถูกทิ้งจากการดำเนินชีวิต
+        ประจำวัน เช่น เศษอาหาร ถุงพลาสติก กระดาษ ขวดแก้ว และกระป๋อง
+        หากไม่มีการจัดการอย่างถูกวิธี ขยะอาจก่อให้เกิดมลพิษต่อดิน น้ำ และอากาศ
+    </p>
+    <p>
+        การคัดแยกขยะเป็นการแยกขยะตามประเภทก่อนนำไปกำจัดหรือใช้ประโยชน์
+        ช่วยให้ขยะบางชนิดสามารถนำกลับมาใช้ใหม่ได้ ลดปริมาณขยะที่ต้องนำไปฝังกลบ
+        และช่วยรักษาทรัพยากรธรรมชาติ
+    </p>
+    <div class="highlight">
+        <h3>💡 ทำไมเราต้องคัดแยกขยะ?</h3>
+        <ul>
+            <li>ลดปริมาณขยะที่เกิดขึ้นในชีวิตประจำวัน</li>
+            <li>ช่วยให้การนำวัสดุกลับมารีไซเคิลง่ายขึ้น</li>
+            <li>ลดมลพิษและปัญหาสิ่งแวดล้อม</li>
+            <li>ลดค่าใช้จ่ายในการจัดเก็บและกำจัดขยะ</li>
+            <li>สร้างจิตสำนึกในการใช้ทรัพยากรอย่างคุ้มค่า</li>
+        </ul>
+    </div>
+</section>
+
+<section id="types">
+    <h2>🗑️ ขยะ 4 ประเภท</h2>
+    <p>ขยะสามารถแบ่งออกเป็น 4 ประเภทหลัก เพื่อให้เลือกวิธีจัดการได้อย่างเหมาะสม</p>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700" alt="เศษอาหารและผัก">
+            <h3>1. ขยะอินทรีย์</h3>
+            <p>ขยะที่ย่อยสลายได้ตามธรรมชาติ ส่วนใหญ่เป็นเศษอาหารและวัสดุจากพืช</p>
+            <ul>
+                <li>เศษผักและผลไม้</li>
+                <li>เศษอาหาร</li>
+                <li>เปลือกไข่</li>
+                <li>ใบไม้และกิ่งไม้</li>
+            </ul>
+            <p><b>การจัดการ:</b> นำไปทำปุ๋ยหมักหรือปุ๋ยอินทรีย์</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700" alt="ขวดพลาสติกสำหรับรีไซเคิล">
+            <h3>2. ขยะรีไซเคิล</h3>
+            <p>วัสดุที่สามารถนำกลับมาแปรรูปเป็นผลิตภัณฑ์ใหม่ได้</p>
+            <ul>
+                <li>กระดาษและกล่องกระดาษ</li>
+                <li>ขวดพลาสติก</li>
+                <li>ขวดแก้ว</li>
+                <li>กระป๋องอะลูมิเนียม</li>
+            </ul>
+            <p><b>การจัดการ:</b> ทำความสะอาด แยกประเภท และส่งเข้าสู่กระบวนการรีไซเคิล</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?w=700" alt="ขยะทั่วไป">
+            <h3>3. ขยะทั่วไป</h3>
+            <p>ขยะที่ไม่เหมาะสำหรับการนำไปรีไซเคิลหรือทำปุ๋ยในระบบทั่วไป</p>
+            <ul>
+                <li>ซองขนมที่รีไซเคิลไม่ได้</li>
+                <li>กระดาษทิชชูใช้แล้ว</li>
+                <li>โฟมเปื้อนอาหาร</li>
+                <li>ถุงพลาสติกเปื้อนอาหาร</li>
+            </ul>
+            <p><b>การจัดการ:</b> ทิ้งในถังขยะทั่วไปเพื่อส่งกำจัดอย่างเหมาะสม</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=700" alt="ถ่านไฟฉายและขยะอันตราย">
+            <h3>4. ขยะอันตราย</h3>
+            <p>ขยะที่มีสารหรือส่วนประกอบซึ่งอาจเป็นอันตรายต่อคนและสิ่งแวดล้อม</p>
+            <ul>
+                <li>ถ่านไฟฉายและแบตเตอรี่</li>
+                <li>หลอดไฟบางชนิด</li>
+                <li>กระป๋องสเปรย์</li>
+                <li>ภาชนะสารเคมี</li>
+            </ul>
+            <p><b>การจัดการ:</b> แยกเก็บและส่งจุดรับขยะอันตรายโดยเฉพาะ</p>
+        </div>
+    </div>
+</section>
+
+<section id="bins">
+    <h2>🎨 สีถังขยะและการใช้งาน</h2>
+    <p>สีถังขยะช่วยให้เราจำแนกประเภทขยะได้ง่ายขึ้น ทั้งนี้ควรตรวจสอบป้ายกำกับของถังในแต่ละพื้นที่ด้วย</p>
+
+    <div class="grid">
+        <div class="bin green">
+            <h3>🟢 ถังสีเขียว</h3>
+            <p>ขยะอินทรีย์</p>
+            <p>เช่น เศษอาหาร เปลือกผลไม้ ใบไม้</p>
+        </div>
+
+        <div class="bin yellow">
+            <h3>🟡 ถังสีเหลือง</h3>
+            <p>ขยะรีไซเคิล</p>
+            <p>เช่น กระดาษ ขวดพลาสติก กระป๋อง</p>
+        </div>
+
+        <div class="bin blue">
+            <h3>🔵 ถังสีน้ำเงิน</h3>
+            <p>ขยะทั่วไป</p>
+            <p>เช่น ซองขนม กระดาษทิชชูใช้แล้ว</p>
+        </div>
+
+        <div class="bin red">
+            <h3>🔴 ถังสีแดง</h3>
+            <p>ขยะอันตราย</p>
+            <p>เช่น ถ่านไฟฉาย แบตเตอรี่ หลอดไฟ</p>
+        </div>
+    </div>
+</section>
+
+<section id="sorting">
+    <h2>📌 วิธีคัดแยกขยะอย่างถูกต้อง</h2>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?w=700" alt="แยกขยะ">
+            <h3>ขั้นตอนที่ 1: แยกประเภท</h3>
+            <p>สังเกตว่าขยะเป็นประเภทใด เช่น ขยะอินทรีย์ รีไซเคิล ทั่วไป หรืออันตราย</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700" alt="ทำความสะอาดขวด">
+            <h3>ขั้นตอนที่ 2: ทำความสะอาด</h3>
+            <p>ล้างภาชนะรีไซเคิลที่มีเศษอาหารหรือของเหลวตกค้าง แล้วปล่อยให้แห้ง</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=700" alt="แยกขยะใส่ถัง">
+            <h3>ขั้นตอนที่ 3: ทิ้งให้ถูกถัง</h3>
+            <p>นำขยะแต่ละประเภทไปทิ้งในถังที่มีป้ายกำกับตรงกับประเภทขยะ</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700" alt="รักษาสิ่งแวดล้อม">
+            <h3>ขั้นตอนที่ 4: นำไปใช้ประโยชน์</h3>
+            <p>ส่งวัสดุรีไซเคิลไปใช้ใหม่ ทำปุ๋ยจากเศษอาหาร และกำจัดขยะอันตรายอย่างถูกวิธี</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <h3>ข้อควรจำ</h3>
+        <ul>
+            <li>เทของเหลวออกจากขวดหรือภาชนะก่อนทิ้ง</li>
+            <li>แยกขยะเปียกออกจากขยะรีไซเคิล</li>
+            <li>ไม่ควรนำขยะอันตรายไปปะปนกับขยะทั่วไป</li>
+            <li>ขยะที่ปนเปื้อนมากอาจไม่สามารถรีไซเคิลได้</li>
+        </ul>
+    </div>
+</section>
+
+<section id="special">
+    <h2>⚠️ ขยะพิเศษที่ต้องจัดการอย่างระมัดระวัง</h2>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700" alt="อุปกรณ์อิเล็กทรอนิกส์">
+            <h3>🔋 ขยะอิเล็กทรอนิกส์ (E-waste)</h3>
+            <p>เช่น โทรศัพท์มือถือ คอมพิวเตอร์ สายชาร์จ และอุปกรณ์ไฟฟ้าที่เสียแล้ว</p>
+            <p><b>วิธีจัดการ:</b> นำไปส่งจุดรับขยะอิเล็กทรอนิกส์ ไม่ควรทิ้งรวมกับขยะทั่วไป</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=700" alt="หน้ากากอนามัย">
+            <h3>😷 ขยะติดเชื้อ</h3>
+            <p>เช่น หน้ากากอนามัยหรือวัสดุที่ปนเปื้อนสารคัดหลั่งจากผู้ป่วย</p>
+            <p><b>วิธีจัดการ:</b> แยกใส่ภาชนะหรือถุงที่เหมาะสม ปิดให้มิดชิด และปฏิบัติตามแนวทางของหน่วยงานสาธารณสุข</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?w=700" alt="ขวดน้ำมัน">
+            <h3>🛢️ น้ำมันใช้แล้ว</h3>
+            <p>น้ำมันประกอบอาหารที่ผ่านการใช้งานแล้ว ไม่ควรเทลงท่อระบายน้ำ</p>
+            <p><b>วิธีจัดการ:</b> พักให้เย็น กรองเศษอาหาร เก็บในภาชนะปิดสนิท และส่งให้ผู้รับรวบรวมที่เหมาะสม</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=700" alt="เสื้อผ้า">
+            <h3>👕 เสื้อผ้าและสิ่งทอ</h3>
+            <p>เสื้อผ้าที่ไม่ใช้แล้ว ผ้าม่าน หรือผ้าที่ไม่ต้องการ</p>
+            <p><b>วิธีจัดการ:</b> คัดแยกเสื้อผ้าที่ยังใช้ได้เพื่อนำไปบริจาคหรือส่งต่อ ส่วนผ้าที่ชำรุดอาจนำไปทำผ้าเช็ดทำความสะอาด</p>
+        </div>
+    </div>
+</section>
+
+<section id="fiveR">
+    <h2>🌱 หลักการ 5R เพื่อการลดขยะ</h2>
+    <p>หลัก 5R เป็นแนวทางในการลดปริมาณขยะตั้งแต่ต้นทาง โดยเริ่มจากการปรับเปลี่ยนพฤติกรรมในชีวิตประจำวัน</p>
+
+    <div class="grid">
+        <div class="five-r">
+            <div class="number">1️⃣</div>
+            <h3>Reduce – ลดการใช้</h3>
+            <p>ลดการใช้สิ่งของที่ไม่จำเป็น เช่น ลดการใช้ถุงพลาสติกและแก้วพลาสติกแบบใช้ครั้งเดียว</p>
+            <b>ตัวอย่าง:</b> พกถุงผ้าและกระบอกน้ำส่วนตัว
+        </div>
+
+        <div class="five-r">
+            <div class="number">2️⃣</div>
+            <h3>Reuse – ใช้ซ้ำ</h3>
+            <p>นำสิ่งของที่ยังมีสภาพดีมาใช้ซ้ำ เพื่อยืดอายุการใช้งาน</p>
+            <b>ตัวอย่าง:</b> ใช้ขวดน้ำหรือกล่องใส่อาหารซ้ำ
+        </div>
+
+        <div class="five-r">
+            <div class="number">3️⃣</div>
+            <h3>Recycle – รีไซเคิล</h3>
+            <p>นำวัสดุที่ผ่านการใช้งานแล้วกลับเข้าสู่กระบวนการแปรรูปเป็นผลิตภัณฑ์ใหม่</p>
+            <b>ตัวอย่าง:</b> แยกกระดาษและขวดพลาสติกเพื่อรีไซเคิล
+        </div>
+
+        <div class="five-r">
+            <div class="number">4️⃣</div>
+            <h3>Repair – ซ่อมแซม</h3>
+            <p>ซ่อมแซมสิ่งของที่ชำรุดแต่ยังสามารถใช้งานได้ แทนการซื้อใหม่ทันที</p>
+            <b>ตัวอย่าง:</b> ซ่อมกระเป๋า เสื้อผ้า หรือเครื่องใช้ไฟฟ้า
+        </div>
+
+        <div class="five-r">
+            <div class="number">5️⃣</div>
+            <h3>Refuse – ปฏิเสธ</h3>
+            <p>ปฏิเสธสิ่งของที่ไม่จำเป็นหรือก่อให้เกิดขยะมากเกินไป</p>
+            <b>ตัวอย่าง:</b> ปฏิเสธหลอดพลาสติกเมื่อไม่จำเป็น
+        </div>
+    </div>
+
+    <div class="highlight">
+        <h3>💚 จำง่าย ๆ กับหลัก 5R</h3>
+        <p>ลดการใช้ → ใช้ซ้ำ → รีไซเคิล → ซ่อมแซม → ปฏิเสธสิ่งที่ไม่จำเป็น</p>
+        <p>หากทุกคนช่วยกันปฏิบัติตามหลัก 5R จะช่วยลดขยะและใช้ทรัพยากรได้อย่างคุ้มค่ามากขึ้น</p>
+    </div>
+</section>
+
+<section id="benefits">
+    <h2>🌏 ประโยชน์ของการคัดแยกขยะ</h2>
+    <div class="grid">
+        <div class="highlight">
+            <h3>🌳 ด้านสิ่งแวดล้อม</h3>
+            <p>ลดปริมาณขยะ ลดมลพิษ และช่วยรักษาความสะอาดของชุมชน</p>
+        </div>
+        <div class="highlight">
+            <h3>💰 ด้านเศรษฐกิจ</h3>
+            <p>วัสดุรีไซเคิลสามารถนำกลับมาใช้ประโยชน์หรือสร้างรายได้จากการขาย</p>
+        </div>
+        <div class="highlight">
+            <h3>❤️ ด้านสุขภาพ</h3>
+            <p>ลดแหล่งสะสมเชื้อโรค กลิ่นเหม็น และสัตว์ที่เป็นพาหะนำโรค</p>
+        </div>
+        <div class="highlight">
+            <h3>🌱 ด้านทรัพยากร</h3>
+            <p>ช่วยประหยัดวัตถุดิบ พลังงาน และทรัพยากรธรรมชาติ</p>
+        </div>
+    </div>
+</section>
+
+<section id="school">
+    <h2>🏫 การคัดแยกขยะในโรงเรียน</h2>
+    <p>โรงเรียนเป็นสถานที่ที่มีนักเรียนและบุคลากรจำนวนมาก จึงเกิดขยะจากกิจกรรมต่าง ๆ ในแต่ละวัน การร่วมมือกันคัดแยกขยะจะช่วยให้โรงเรียนสะอาดและน่าอยู่</p>
+
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700" alt="นักเรียนในโรงเรียน">
+            <h3>1. สร้างความรู้</h3>
+            <p>จัดกิจกรรมให้ความรู้เกี่ยวกับประเภทขยะและวิธีคัดแยกอย่างถูกต้อง</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700" alt="การจัดการขยะ">
+            <h3>2. จัดถังขยะให้เหมาะสม</h3>
+            <p>ติดตั้งถังขยะแยกประเภทในบริเวณห้องเรียน โรงอาหาร และพื้นที่ส่วนกลาง</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=700" alt="กิจกรรมรักษาสิ่งแวดล้อม">
+            <h3>3. จัดกิจกรรมรักษ์โลก</h3>
+            <p>จัดกิจกรรมเก็บขยะ ธนาคารขยะ และการนำวัสดุเหลือใช้มาประดิษฐ์สิ่งของ</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <h3>กิจกรรมที่นักเรียนสามารถทำได้</h3>
+        <ul>
+            <li>พกแก้วน้ำและกล่องอาหารส่วนตัว</li>
+            <li>แยกขยะก่อนทิ้งทุกครั้ง</li>
+            <li>ใช้กระดาษทั้งสองหน้า</li>
+            <li>นำขวดพลาสติกและกระดาษไปเข้าร่วมกิจกรรมธนาคารขยะ</li>
+            <li>ช่วยกันดูแลความสะอาดภายในโรงเรียน</li>
+        </ul>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>📸 GREEN WORLD GALLERY</h2>
+    <p>ภาพแห่งธรรมชาติและการรักษาสิ่งแวดล้อม</p>
+
+    <div class="gallery">
+        <div>
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=700" alt="ภูเขาและป่าไม้">
+            <h3>🌳 รักษาป่าไม้</h3>
+        </div>
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700" alt="การคัดแยกขยะ">
+            <h3>♻️ คัดแยกขยะ</h3>
+        </div>
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=700" alt="ธรรมชาติสีเขียว">
+            <h3>🌱 เพิ่มพื้นที่สีเขียว</h3>
+        </div>
+
+        <div>
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700" alt="ป่าธรรมชาติ">
+            <h3>🌍 รักษาสิ่งแวดล้อม</h3>
+        </div>
+    </div>
+</section>
+
+<section id="quiz">
+    <h2>📝 แบบทดสอบความรู้เรื่องการคัดแยกขยะ</h2>
+    <p>เลือกคำตอบที่ถูกต้องที่สุด จำนวน 10 ข้อ ข้อละ 1 คะแนน</p>
+
+    <form id="quizForm">
+
+        <div class="quiz-question">
+            <b>ข้อ 1. เศษอาหารควรทิ้งลงถังขยะประเภทใด?</b>
+            <label><input type="radio" name="q1" value="1"> ก. ขยะอินทรีย์</label>
+            <label><input type="radio" name="q1" value="0"> ข. ขยะทั่วไป</label>
+            <label><input type="radio" name="q1" value="0"> ค. ขยะอันตราย</label>
+            <label><input type="radio" name="q1" value="0"> ง. ขยะรีไซเคิล</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 2. ข้อใดเป็นตัวอย่างของขยะรีไซเคิล?</b>
+            <label><input type="radio" name="q2" value="1"> ก. ขวดพลาสติกที่ทำความสะอาดแล้ว</label>
+            <label><input type="radio" name="q2" value="0"> ข. เศษอาหาร</label>
+            <label><input type="radio" name="q2" value="0"> ค. กระดาษทิชชูใช้แล้ว</label>
+            <label><input type="radio" name="q2" value="0"> ง. เศษใบไม้</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 3. ถ่านไฟฉายที่ใช้หมดแล้วจัดเป็นขยะประเภทใด?</b>
+            <label><input type="radio" name="q3" value="1"> ก. ขยะอันตราย</label>
+            <label><input type="radio" name="q3" value="0"> ข. ขยะอินทรีย์</label>
+            <label><input type="radio" name="q3" value="0"> ค. ขยะทั่วไป</label>
+            <label><input type="radio" name="q3" value="0"> ง. ขยะรีไซเคิลทั่วไป</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 4. หลัก 5R มีทั้งหมดกี่ข้อ?</b>
+            <label><input type="radio" name="q4" value="1"> ก. 5 ข้อ</label>
+            <label><input type="radio" name="q4" value="0"> ข. 3 ข้อ</label>
+            <label><input type="radio" name="q4" value="0"> ค. 4 ข้อ</label>
+            <label><input type="radio" name="q4" value="0"> ง. 6 ข้อ</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 5. Recycle หมายถึงอะไร?</b>
+            <label><input type="radio" name="q5" value="1"> ก. การนำวัสดุกลับมาแปรรูปใช้ใหม่</label>
+            <label><input type="radio" name="q5" value="0"> ข. การลดการใช้สิ่งของ</label>
+            <label><input type="radio" name="q5" value="0"> ค. การปฏิเสธสิ่งของ</label>
+            <label><input type="radio" name="q5" value="0"> ง. การซ่อมแซมสิ่งของ</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 6. พฤติกรรมใดช่วยลดขยะพลาสติกได้ดีที่สุด?</b>
+            <label><input type="radio" name="q6" value="1"> ก. พกถุงผ้าและแก้วน้ำส่วนตัว</label>
+            <label><input type="radio" name="q6" value="0"> ข. ใช้ถุงพลาสติกทุกครั้ง</label>
+            <label><input type="radio" name="q6" value="0"> ค. ใช้หลอดพลาสติกหลายอัน</label>
+            <label><input type="radio" name="q6" value="0"> ง. ทิ้งขยะลงแม่น้ำ</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 7. ใบไม้แห้งควรจัดเป็นขยะประเภทใด?</b>
+            <label><input type="radio" name="q7" value="1"> ก. ขยะอินทรีย์</label>
+            <label><input type="radio" name="q7" value="0"> ข. ขยะอันตราย</label>
+            <label><input type="radio" name="q7" value="0"> ค. ขยะทั่วไป</label>
+            <label><input type="radio" name="q7" value="0"> ง. ขยะอิเล็กทรอนิกส์</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 8. โทรศัพท์มือถือที่เสียแล้วควรจัดการอย่างไร?</b>
+            <label><input type="radio" name="q8" value="1"> ก. ส่งจุดรับขยะอิเล็กทรอนิกส์</label>
+            <label><input type="radio" name="q8" value="0"> ข. ทิ้งลงแม่น้ำ</label>
+            <label><input type="radio" name="q8" value="0"> ค. ทิ้งรวมกับเศษอาหาร</label>
+            <label><input type="radio" name="q8" value="0"> ง. เผาทิ้งเอง</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 9. ประโยชน์สำคัญของการคัดแยกขยะคืออะไร?</b>
+            <label><input type="radio" name="q9" value="1"> ก. ลดขยะและประหยัดทรัพยากร</label>
+            <label><input type="radio" name="q9" value="0"> ข. ทำให้เกิดขยะมากขึ้น</label>
+            <label><input type="radio" name="q9" value="0"> ค. เพิ่มมลพิษทางอากาศ</label>
+            <label><input type="radio" name="q9" value="0"> ง. ทำให้สิ้นเปลืองทรัพยากร</label>
+        </div>
+
+        <div class="quiz-question">
+            <b>ข้อ 10. เราควรคัดแยกขยะเมื่อใด?</b>
+            <label><input type="radio" name="q10" value="1"> ก. ก่อนนำขยะไปทิ้ง</label>
+            <label><input type="radio" name="q10" value="0"> ข. หลังจากขยะถูกฝังกลบ</label>
+            <label><input type="radio" name="q10" value="0"> ค. เมื่อมีขยะจำนวนมากเท่านั้น</label>
+            <label><input type="radio" name="q10" value="0"> ง. ไม่จำเป็นต้องคัดแยก</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">ส่งคำตอบและตรวจคะแนน</button>
+        <button type="reset" onclick="resetQuiz()">เริ่มทำใหม่</button>
+    </form>
+
+    <div id="result"></div>
+    <div id="answers"></div>
+</section>
+
+</div>
+
+<footer>
+    <h2 style="color:white;border:none;">🌍 GREEN WORLD</h2>
+    <p>ร่วมกันคัดแยกขยะ เพื่อโลกที่สะอาดและน่าอยู่</p>
+    <p>Reduce • Reuse • Recycle • Repair • Refuse</p>
+    <p>“โลกจะน่าอยู่ขึ้น เมื่อเราเริ่มเปลี่ยนแปลงจากตัวเอง”</p>
+</footer>
+
+<script>
+function checkQuiz() {
+    const total = 10;
+    let score = 0;
+    let unanswered = [];
+
+    for (let i = 1; i <= total; i++) {
+        const selected = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered.push(i);
+        } else if (selected.value === "1") {
+            score++;
+        }
+    }
+
+    if (unanswered.length > 0) {
+        alert("กรุณาตอบคำถามให้ครบทุกข้อ ข้อที่ยังไม่ได้ตอบ: " + unanswered.join(", "));
+        return;
+    }
+
+    const result = document.getElementById("result");
+    const answers = document.getElementById("answers");
+
+    let message = "";
+
+    if (score >= 8) {
+        message = "ยอดเยี่ยม! คุณมีความรู้เรื่องการคัดแยกขยะเป็นอย่างดี 🌟";
+    } else if (score >= 5) {
+        message = "ทำได้ดี! ลองทบทวนความรู้อีกนิดนะ 😊";
+    } else {
+        message = "พยายามอีกครั้งนะ มาเรียนรู้เรื่องการคัดแยกขยะเพิ่มเติมกัน 💚";
+    }
+
+    result.innerHTML =
+        "🎉 คุณได้คะแนน " + score + " / 10 คะแนน<br>" + message;
+
+    const explanations = [
+        "ขยะเศษอาหารเป็นขยะอินทรีย์ สามารถนำไปทำปุ๋ยได้",
+        "ขวดพลาสติกที่สะอาดสามารถนำเข้าสู่กระบวนการรีไซเคิลได้",
+        "ถ่านไฟฉายอาจมีสารที่เป็นอันตราย จึงต้องแยกทิ้ง",
+        "หลัก 5R ประกอบด้วย Reduce, Reuse, Recycle, Repair และ Refuse",
+        "Recycle คือการนำวัสดุกลับมาแปรรูปเพื่อใช้ใหม่",
+        "การพกถุงผ้าช่วยลดการใช้ถุงพลาสติกแบบใช้ครั้งเดียว",
+        "ใบไม้เป็นขยะอินทรีย์ที่ย่อยสลายได้",
+        "โทรศัพท์มือถือเก่าควรส่งจุดรับขยะอิเล็กทรอนิกส์",
+        "การคัดแยกขยะช่วยลดขยะและประหยัดทรัพยากร",
+        "ควรคัดแยกขยะก่อนนำไปทิ้งทุกครั้ง"
+    ];
+
+    let detail = "<h3>📖 เฉลยแบบทดสอบ</h3>";
+
+    for (let i = 1; i <= total; i++) {
+        detail += "<p><b>ข้อ " + i + ":</b> " +
+            explanations[i - 1] + "</p>";
+    }
+
+    answers.innerHTML = detail;
+
+    result.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("answers").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
